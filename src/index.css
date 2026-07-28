@@ -1,0 +1,619 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --ink: #1B2430;
+  --paper: #F7F5F0;
+  --brass: #D4A24C;
+  --slate: #5B6B7A;
+  --line: #E8E3D8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+}
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.landing {
+  width: 100%;
+  max-width: 1100px;
+  padding: 0 3rem;
+}
+
+.landing-nav {
+  padding: 2rem 0 1rem;
+}
+
+.logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: center;
+  padding: 3rem 0 5rem;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brass);
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.hero-copy h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem;
+}
+
+.hero-subtext {
+  color: var(--slate);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  max-width: 460px;
+  margin: 0 0 2rem;
+}
+
+.cta-button {
+  background: var(--brass);
+  color: var(--ink);
+  border-radius: 2px;
+  padding: 0.9rem 2rem;
+  font-weight: 600;
+  transition: transform 0.15s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-1px);
+}
+
+.hero-meta {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  color: var(--slate);
+}
+
+/* Hero visual — a tilted preview card */
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.preview-card {
+  position: relative;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 2.5rem 2rem 2rem;
+  width: 320px;
+  box-shadow: 0 20px 40px rgba(27, 36, 48, 0.12);
+  transform: rotate(3deg);
+}
+
+.preview-card::before {
+  content: attr(data-index);
+  position: absolute;
+  top: -14px;
+  left: 24px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Fraunces', serif;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 2px;
+}
+
+.preview-card h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.35rem;
+  margin: 0 0 1rem;
+}
+
+.preview-line {
+  height: 8px;
+  background: var(--line);
+  border-radius: 2px;
+  margin-top: 1.5rem;
+}
+
+.preview-line.short {
+  width: 60%;
+  margin-top: 0.6rem;
+}
+
+/* Responsive: stack on smaller screens */
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .hero-copy h1 {
+    font-size: 2.1rem;
+  }
+
+  .preview-card {
+    transform: rotate(0deg);
+  }
+}
+
+
+button {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.85rem 1.75rem;
+  position: relative;
+}
+
+
+
+/* Underline-grow style for the Next button */
+.next-button {
+  padding-left: 0;
+}
+
+.next-button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0.6rem;
+  height: 2px;
+  width: 0;
+  background: var(--brass);
+  transition: width 0.2s ease;
+}
+
+.next-button:hover::after {
+  width: calc(100% - 1.75rem);
+}
+
+.next-button:disabled {
+  color: var(--slate);
+  cursor: not-allowed;
+}
+
+/* ---- Question Card (the signature element) ---- */
+
+.question-card {
+  position: relative;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 2.5rem 2rem 2rem;
+  width: 420px;
+  box-shadow: 0 1px 2px rgba(27, 36, 48, 0.04);
+}
+
+.question-card::before {
+  content: attr(data-index);
+  position: absolute;
+  top: -14px;
+  left: 24px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Fraunces', serif;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 2px;
+}
+
+.question-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate);
+  margin: 0 0 0.75rem;
+}
+
+.question-card h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 1rem;
+}
+
+.question-category {
+  display: inline-block;
+  font-size: 0.75rem;
+  color: var(--brass);
+  border: 1px solid var(--brass);
+  border-radius: 20px;
+  padding: 0.2rem 0.7rem;
+  margin: 0;
+}
+
+/* ---- Completion screen ---- */
+
+.complete {
+  text-align: center;
+}
+
+.complete h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+}
+
+.complete p {
+  color: var(--slate);
+  margin-bottom: 1.5rem;
+}
+.answer-input {
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0.75rem;
+  margin: 1rem 0 0.75rem;
+  resize: vertical;
+}
+
+.answer-input:focus {
+  outline: none;
+  border-color: var(--brass);
+}
+
+.reveal-button {
+  font-size: 0.85rem;
+  color: var(--slate);
+  padding: 0.4rem 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sample-answer {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--paper);
+  border-left: 3px solid var(--brass);
+  border-radius: 2px;
+}
+
+.sample-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brass);
+  margin: 0 0 0.4rem;
+}
+
+.sample-answer p:last-child {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--slate);
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.timer {
+  font-family: 'Fraunces', serif;
+  font-size: 0.9rem;
+  color: var(--slate);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-up {
+  color: #C1584B;
+}
+/* ---- Nav ---- */
+
+.landing-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 0 1rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--slate);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+}
+
+.nav-cta {
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.85rem;
+}
+
+.nav-cta:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---- Section shared styles ---- */
+
+.section-eyebrow {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brass);
+  font-weight: 600;
+  margin: 0 0 2rem;
+  text-align: center;
+}
+
+/* ---- Features ---- */
+
+.features {
+  padding: 4rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.feature-card {
+  padding: 1.75rem;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.feature-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  margin: 0 0 0.6rem;
+}
+
+.feature-card p {
+  color: var(--slate);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---- How it works ---- */
+
+.how-it-works {
+  padding: 4rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.step-number {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  color: var(--brass);
+  margin-bottom: 0.75rem;
+}
+
+.step h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem;
+}
+
+.step p {
+  color: var(--slate);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---- Footer CTA ---- */
+
+.footer-cta {
+  text-align: center;
+  padding: 4rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.footer-cta h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.75rem;
+  margin: 0 0 1.5rem;
+}
+
+/* ---- Footer ---- */
+
+.landing-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--slate);
+  font-size: 0.85rem;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 800px) {
+  .nav-links {
+    gap: 1rem;
+  }
+
+  .nav-links a {
+    display: none;
+  }
+
+  .features-grid,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-footer {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+/* ---- Session layout ---- */
+
+.session {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.session-header {
+  padding: 1.5rem 3rem 0;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.session-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.exit-link {
+  font-size: 0.85rem;
+  color: var(--slate);
+  padding: 0;
+}
+
+.exit-link:hover {
+  color: var(--ink);
+}
+
+.progress-track {
+  height: 4px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--brass);
+  transition: width 0.3s ease;
+}
+
+.session-body {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 3rem 3rem 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---- Refined question card ---- */
+
+.question-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 3rem 2.5rem 2.5rem;
+}
+
+.answer-section {
+  margin-top: 1.5rem;
+}
+
+.answer-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.answer-input {
+  margin: 0;
+}
+
+.reveal-button {
+  margin-top: 1rem;
+}
+
+.session-body .next-button {
+  margin-top: 2rem;
+  font-weight: 600;
+}
+/* ---- Transition: landing exit ---- */
+
+.landing {
+  animation: fadeSlideIn 0.4s ease;
+}
+
+.landing-exit {
+  animation: fadeSlideOut 0.4s ease forwards;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* ---- Transition: session enter ---- */
+
+.session-enter {
+  animation: fadeSlideIn 0.4s ease;
+}
