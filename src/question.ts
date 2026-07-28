@@ -1,4 +1,4 @@
-import type { Question } from './Types';
+import type { Question } from './types';
 
 export const questions: Question[] = [
   { id: 1, text: 'Tell me about yourself.', category: 'Behavioral', sampleAnswer: 'Focus on your professional journey, not your life story. Structure it as: current role, key experience, why you\'re here.' },
